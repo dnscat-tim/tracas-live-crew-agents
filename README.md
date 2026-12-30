@@ -13,8 +13,8 @@ Video contoh bergerak+audio: `contoh/contoh-tracas-live-crew-agents.mp4`
 |---|---|
 | Pembaca Komentar | Saring spam/duplikat, antre prioritas pertanyaan |
 | Host Satu Suara | Membacakan dan menanggapi komentar, serial, antre maks 1, gagal = diam tidak diganti suara lain |
-| Sutradara | Memilih scene: chart, komentar, gelombang, alarm konsensus, rekap |
-| Analis Swarm | 12 agen kecil memberi suara BULL/BASE/BEAR, alarm konsensus 80% |
+| Sutradara | Memilih scene: chart, komentar, gelombang, rem ekstrem, rekap |
+| Analis Swarm | 12 agen kecil memberi suara BULL/BASE/BEAR, keputusan pemenang ≥7/12 unggul ≥2, rem konsensus ekstrem ≥9/12 atau margin ≥8 (aturan: tracas-swarm-xauusd `swarm/aturan.py`, BELUM TERBUKTI, auto trade Paper) |
 | Penjaga Suara | Meter level, anti-over, deteksi bisu |
 | SFX | Efek pelan ber-cooldown, dirundukkan saat host bicara |
 | Pemotong Klip | Menandai momen terbaik untuk klip pendek |

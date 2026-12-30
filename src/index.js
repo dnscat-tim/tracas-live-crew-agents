@@ -8,7 +8,7 @@ const {ClipCutter}=require("./agents/clip-cutter");
 const {ScheduleManager}=require("./agents/schedule-manager");
 
 // Orkestrator kru: komentar -> host menjawab, swarm -> sutradara memilih
-// scene, SFX mengikuti kejadian, klip ditandai saat konsensus tinggi.
+// scene, SFX mengikuti kejadian, klip ditandai saat rem ekstrem.
 class LiveCrew {
   constructor(opts={}){
     this.comments=new CommentReader();
@@ -32,12 +32,12 @@ class LiveCrew {
   onSwarmVote(agent,dir){
     const res=this.swarm.vote(agent,dir);
     this.sfx.fire("agen");
-    if(res.alarm){
+    if(res.remEkstrem){
       this.sfx.fire("alarm");
-      this.clips.mark((Date.now()-this.startedAt)/1000,"konsensus "+res.top,3);
-      this.host.say(`Konsensus swarm ${res.top} ${res.consensus} persen. Edukasi, belum terbukti.`,3);
+      this.clips.mark((Date.now()-this.startedAt)/1000,"rem ekstrem "+res.top,3);
+      this.host.say("Agen terlalu sepakat, tanda kelelahan. Tunggu harga kembali, jangan kejar. Edukasi, belum terbukti.",3);
     }
-    return {...res,scene:this.director.decide({consensus:res.consensus})};
+    return {...res,scene:this.director.decide({remEkstrem:res.remEkstrem})};
   }
   status(){
     return {scene:this.director.scene,swarm:this.swarm.result(),

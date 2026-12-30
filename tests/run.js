@@ -13,8 +13,20 @@ const {LiveCrew}=require("../src");
   let res;
   ["Struktur","Zona Fresh","Yield","Dolar","Sesi","Momentum","Likuiditas","FVG","Candle","Fundamental"]
     .forEach(a=>res=crew.onSwarmVote(a,"BEAR"));
-  assert.equal(res.alarm,true);
-  assert.equal(res.scene,"alarm-konsensus");
+  assert.equal(res.remEkstrem,true); // 10/12 = rem ekstrem, bukan alarm entry
+  assert.equal(res.keputusan,"ARAH TURUN");
+  assert.equal(res.scene,"rem-ekstrem");
+  assert.equal(res.alarm,undefined);
+  // 7 lawan 5: keputusan tanpa rem ekstrem
+  const {SwarmAnalyst}=require("../src/agents/swarm-analyst");
+  const s=new SwarmAnalyst(); let r2;
+  ["Struktur","Zona Fresh","Yield","Dolar","Sesi","Momentum","Likuiditas"]
+    .forEach(a=>r2=s.vote(a,"BULL"));
+  ["FVG","Candle","Fundamental","Volatilitas","Sentimen"]
+    .forEach(a=>r2=s.vote(a,"BEAR"));
+  assert.equal(r2.keputusan,"ARAH NAIK");
+  assert.equal(r2.remEkstrem,false);
+  assert.equal(Object.keys(r2.keluarga).length,5);
   crew.voice.feed(-6); crew.voice.feed(-8);
   assert.equal(crew.voice.health().status,"sehat");
   assert.equal(crew.sfx.fire("tick").ok,true);
