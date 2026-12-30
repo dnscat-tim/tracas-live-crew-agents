@@ -1,0 +1,13 @@
+{
+  "name": "tracas-live-crew-agents",
+  "version": "1.0.0",
+  "description": "Kru agen AI untuk live streaming: pembaca komentar, host satu suara, sutradara, analis swarm, penjaga suara, SFX, pemotong klip, manajer jadwal.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/index.js && node tests/run.js",
+    "test": "node tests/run.js"
+  },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

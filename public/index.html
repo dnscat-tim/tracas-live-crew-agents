@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACAS Live Crew Agents</title>
+<style>body{margin:0;background:#0a0a0c;color:#f5e9c9;font-family:system-ui}
+.wrap{max-width:480px;margin:auto;padding:20px}h1{color:#f2c94c}
+.card{background:#15151b;border:1px solid #f2c94c55;border-radius:16px;padding:16px;margin:12px 0}
+.bar{height:18px;border-radius:9px;background:#222;overflow:hidden;display:flex}
+.bar div{transition:width .6s}.bear{background:#e5484d}.base{background:#f2c94c}.bull{background:#30a46c}
+small{color:#cbbd8f}</style></head><body><div class="wrap">
+<h1>TRACAS Live Crew Agents</h1>
+<p>Kru agen AI untuk live streaming. <small>EDUKASI - BELUM TERBUKTI</small></p>
+<div class="card"><b>Analis Swarm</b><div class="bar" id="bar"></div><p id="swarm">memuat...</p></div>
+<div class="card"><b>Scene Sutradara:</b> <span id="scene">-</span><br>
+<b>Sesi berikutnya:</b> <span id="next">-</span><br>
+<b>Komentar menunggu:</b> <span id="comments">0</span></div>
+<div class="card">Pembaca Komentar - Host Satu Suara - Sutradara - Analis Swarm -
+Penjaga Suara - SFX - Pemotong Klip - Manajer Jadwal</div>
+</div><script>
+async function tick(){const s=await(await fetch("/api/status")).json();
+document.getElementById("swarm").textContent=
+`BEAR ${s.swarm.pct.BEAR}% - BASE ${s.swarm.pct.BASE}% - BULL ${s.swarm.pct.BULL}%`;
+document.getElementById("bar").innerHTML=
+`<div class="bear" style="width:${s.swarm.pct.BEAR}%"></div>`+
+`<div class="base" style="width:${s.swarm.pct.BASE}%"></div>`+
+`<div class="bull" style="width:${s.swarm.pct.BULL}%"></div>`;
+document.getElementById("scene").textContent=s.scene;
+document.getElementById("next").textContent=s.nextSession.name+" "+s.nextSession.start;
+document.getElementById("comments").textContent=s.commentsWaiting;}
+tick();setInterval(tick,2000);
+</script></body></html>
